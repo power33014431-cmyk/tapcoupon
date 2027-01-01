@@ -124,6 +124,370 @@ def clean_reward(text: str) -> str:
     return t
 
 
+# ---------------------------------------------------------------------------
+# 보상 문구 한국어 번역 — 유료 API·외부 라이브러리 없이 100% 결정적으로 동작
+#   * reward_en 원문은 그대로 두고 reward_ko 만 규칙 기반으로 채운다.
+#   * 게임별 공식 한국어 명칭(원석·성옥·폴리크롬·엘리프 등)을 우선 사용한다.
+#   * 모르는 문구가 와도 깨진 문자열을 만들지 않고 영문 원문을 그대로 둔다.
+# ---------------------------------------------------------------------------
+_APOSTROPHE_MAP = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'"})
+
+# 수량 단위(재화·재료·티켓) → (한국어 명칭, 뒤에 붙는 수량 단위)
+# 키는 소문자. 복수형(-s)은 자동으로 단수형 키를 다시 찾는다.
+_REWARD_UNIT_KO: dict[str, tuple[str, str]] = {
+    # 원신
+    "mora": ("모라", "개"),
+    "hero's wit": ("영웅의 경험", "개"),
+    "adventurer's experience": ("모험가의 경험", "개"),
+    "primogem": ("원석", "개"),
+    "mystic enhancement ore": ("신비한 강화 광석", "개"),
+    "fine enhancement ore": ("정교한 강화 광석", "개"),
+    "rimecurrant ice cream": ("라임커런트 아이스크림", "개"),
+    "mint jelly": ("민트 젤리", "개"),
+    "grace of everwinter": ("영원한 겨울의 은혜", "개"),
+    "order of the morning": ("아침의 질서", "개"),
+    "hoarfrost soup": ("눈서리꽃 수프", "개"),
+    "iridescent aria": ("비늘빛 아리아", "개"),
+    "energy-replenishing meal": ("에너지 보충식", "개"),
+    "stir-fried fish noodles": ("생선 볶음면", "개"),
+    "jueyun chili chicken": ("절운고추 닭고기", "개"),
+    # 붕괴: 스타레일
+    "stellar jade": ("성옥", "개"),
+    "credits": ("크레딧", "개"),  # 스타레일은 게임별 사전에서 '신용 포인트'로 덮어쓴다
+    "traveler's guide": ("여행 가이드", "개"),
+    "condensed aether": ("응축한 에테르", "개"),
+    "lost gold fragment": ("유실된 황금 파편", "개"),
+    "fuel": ("연료", "개"),
+    "heroic variable": ("영웅 변수", "개"),
+    "bottled soda": ("병 음료", "개"),
+    "the fluffy multi-functional fan glowstick": ("푹신한 다기능 응원봉", "개"),
+    # 젠레스 존 제로
+    "polychrome": ("폴리크롬", "개"),
+    "denny": ("데니", "개"),
+    "w-engine energy module": ("W-엔진 에너지 모듈", "개"),
+    "w-engine power supplies": ("변조 W-엔진 전원", "개"),
+    "senior investigator log": ("선임 조사원 기록", "개"),
+    "official investigator log": ("정규 조사원 기록", "개"),
+    "bangboo algorithm module": ("방부 알고리즘 모듈", "개"),
+    # 명조: 워더링 웨이브
+    "astrite": ("별의 소리", "개"),
+    "premium resonance potion": ("특급 공명 촉진제", "개"),
+    "medium revival inhaler": ("중급 흡입식 소생제", "개"),
+    "medium energy bag": ("중급 에너지 주머니", "개"),
+    "shell credits": ("클램 코인", "개"),
+    # 명일방주: 엔드필드
+    "t-credits": ("T-크레딧", "개"),
+    "intermediate combat record": ("중급 전투 기록", "개"),
+    # 승리의 여신: 니케
+    "advanced recruit voucher": ("고급 모집 바우처", "장"),
+    "burst manual box": ("버스트 매뉴얼 상자", "개"),
+    "growth set: 24h": ("그로우 세트: 24시간", "개"),
+    "ultra boost module": ("울트라 부스트 모듈", "개"),
+    "code manual selection box": ("코드 매뉴얼 선택 상자", "개"),
+    "darling for a day": ("달링 포 어 데이", "개"),
+    "skill manual box": ("스킬 매뉴얼 상자", "개"),
+    "recruit voucher": ("모집 바우처", "장"),
+    # 에픽세븐
+    "leif": ("리프", "개"),
+    "epic equipment charm": ("에픽 장비 매력", "개"),
+    "epic accessory charm": ("에픽 액세서리 매력", "개"),
+    "epic artifact charm": ("에픽 아티팩트 매력", "개"),
+    "molagora": ("몰라고라", "개"),
+    "potion of ascension": ("승급의 물약", "개"),
+    "awakening elixir": ("각성의 엘릭서", "개"),
+    "epic catalyst chest": ("에픽 촉매 상자", "개"),
+    "rare catalyst chest": ("희귀 촉매 상자", "개"),
+    # 버섯커 키우기
+    "diamond": ("다이아", "개"),
+    "advanced seed": ("고급 씨앗", "개"),
+    "high-yield fertilizer": ("대량 생산 비료", "개"),
+    "speedup coupon": ("가속 쿠폰", "장"),
+    "pal coupon": ("동료 쿠폰", "장"),
+    "skill coupon": ("스킬 쿠폰", "장"),
+    "gold": ("골드", "개"),
+    # 세븐나이츠 키우기
+    "free rubies": ("무료 루비", "개"),
+    "100m hero exp chest": ("영웅 경험치 100M 상자", "개"),
+    "hero summon ticket": ("영웅 소환권", "장"),
+    "pet summon ticket": ("펫 소환권", "장"),
+    "skill card summon ticket": ("스킬 카드 소환권", "장"),
+    "rate up hero summon ticket": ("픽업 영웅 소환권", "장"),
+    "hero strengthening stone": ("영웅 강화석", "개"),
+    "ego stone": ("에고 스톤", "개"),
+    "ego stone essence": ("에고 스톤 정수", "개"),
+    "rainbow ore": ("무지개 광석", "개"),
+    "dice": ("주사위", "개"),
+    "elixir": ("엘릭서", "개"),
+    "equipment selection ticket": ("장비 선택권", "장"),
+    # 트릭컬 리바이브
+    "candy": ("사탕", "개"),
+    "star candy": ("별사탕", "개"),
+    "recruitment ticket": ("모집 티켓", "장"),
+    "card ticket": ("카드 티켓", "장"),
+    "crystal leaf": ("엘리프", "개"),
+    # 탕탕특공대
+    "gem": ("보석", "개"),
+    "key": ("열쇠", "개"),
+    "energy": ("에너지", "개"),
+    "pet cookie": ("펫 쿠키", "개"),
+    "energy essence": ("에너지 에센스", "개"),
+    # 서머너즈 워: 천공의 아레나
+    "crystal": ("크리스탈", "개"),
+    "fire scroll": ("불 속성 소환서", "개"),
+    "wind scroll": ("바람 속성 소환서", "개"),
+    "water scroll": ("물 속성 소환서", "개"),
+    # 쿠키런: 킹덤 / 오븐브레이크
+    "rainbow cube": ("무지개 큐브", "개"),
+    "choco chalk": ("초코 분필", "개"),
+    "flames of bravery": ("용기의 불꽃", "개"),
+    "stellar points": ("별빛 포인트", "개"),
+    "1-hour auto hunt coin": ("1시간 자동사냥 코인", "개"),
+    "lucky dough": ("행운 반죽", "개"),
+    "rune crystal": ("룬 크리스탈", "개"),
+    # PUBG 모바일
+    "challenge points": ("챌린지 포인트", "개"),
+    "silver fragments": ("실버 파편", "개"),
+    # 콜 오브 듀티: 모바일
+    "cp": ("CP", "개"),
+    "mythic sigil": ("신화 인장", "개"),
+    # EA SPORTS FC 모바일
+    "star shard": ("스타 샤드", "개"),
+    # 브라운더스트2
+    "draw ticket": ("뽑기권", "장"),
+    # 라이즈 오브 킹덤즈
+    "tomes of knowledge": ("지식의 고서", "개"),
+    "tome of knowledge": ("지식의 고서", "개"),
+    "golden key": ("황금 열쇠", "개"),
+    "silver key": ("은 열쇠", "개"),
+    "speedup": ("속도 향상 아이템", "개"),
+    "speedups": ("속도 향상 아이템", "개"),
+    "commander xp": ("사령관 경험치", "개"),
+}
+
+# 같은 영문 단위라도 게임마다 공식 명칭이 다른 경우(게임별 우선)
+_REWARD_UNIT_KO_BY_GAME: dict[str, dict[str, tuple[str, str]]] = {
+    "starrail": {"credits": ("신용 포인트", "개")},
+    "codm": {"credits": ("크레딧", "개")},
+}
+
+# 수량이 없는 문장·고유 아이템 이름 (소문자·공백 정리 키)
+_REWARD_PHRASE_KO: dict[str, str] = {
+    "free rewards": "무료 보상",
+    "redeemable for a free in-game reward": "무료 인게임 보상으로 교환 가능",
+    # 클래시 로얄
+    "a banner decoration": "배너 장식",
+    "banner decoration": "배너 장식",
+    "a banner frame": "배너 테두리",
+    "banner frame": "배너 테두리",
+    "frozen banner decoration": "얼어붙은 배너 장식",
+    "a freeze-themed banner frame": "얼음 테마 배너 테두리",
+    "a valkyrie emote": "발키리 이모트",
+    "minion emote": "미니언 이모트",
+    "snoring dragon banner set": "코 자는 드래곤 배너 세트",
+    "royale affair emote": "로얄 어페어 이모트",
+    "a hero musketeer emote": "영웅 머스킷티어 이모트",
+    "flying royal hogs emote": "날아가는 로얄 호그 이모트",
+    # 콜 오브 듀티: 모바일
+    "weapon bundle of choice": "선택형 무기 번들",
+    "weapon xp": "무기 경험치",
+    "epic secret cache": "에픽 비밀 캐시",
+    "agr 556 - orbital station weapon skin": "AGR 556 – 오비탈 스테이션 무기 스킨",
+    "elite pmc - moonlight ops operator skin": "엘리트 PMC – 문라이트 옵스 오퍼레이터 스킨",
+    "nomad - groovy agent operator skin": "노마드 – 그루비 에이전트 오퍼레이터 스킨",
+    "soap - toxic splash operator skin": "소프 – 톡식 스플래시 오퍼레이터 스킨",
+    "bathysphere - killer whale operator skin": "배시스피어 – 킬러 웨일 오퍼레이터 스킨",
+    "nomad - druid operator skin": "노마드 – 드루이드 오퍼레이터 스킨",
+    # EA SPORTS FC 모바일
+    "fc draft voucher": "FC 드래프트 바우처",
+    "118-120 ovr winter wonders player pack": "118-120 OVR 윈터 원더스 선수 팩",
+    # PUBG 모바일
+    "sea breeze mythic voucher": "씨 브리즈 신화 바우처",
+    "7-day star chart parachute": "7일 한정 성좌 낙하산",
+    "brazil championship outfit": "브라질 챔피언십 의상",
+    # 포켓몬 GO
+    "adidas avatar shoes": "아디다스 아바타 신발",
+    "pikachu classic clog avatar shoes": "피카츄 클래식 클로그 아바타 신발",
+    # 로블록스 (아이템 이름 — 괄호 설명은 _REWARD_PAREN_KO 가 따로 번역)
+    "ring of flames": "불꽃의 반지",
+    "kinetic staff": "키네틱 스태프",
+    "artist backpack": "아티스트 배낭",
+    "speedy shades": "스피디 선글라스",
+    "head slime": "머리 슬라임",
+    "tomes of the magus": "마구스의 고서",
+    "build it backpack": "빌드 잇 배낭",
+    "spider cola": "스파이더 콜라",
+    "hustle hat": "허슬 모자",
+    "ghastly aura": "유령 오라",
+    "cardio cans": "카디오 캔",
+    "crystalline companion": "수정 동반자",
+}
+
+# 항목 안에 쉼표가 들어가 통째로 매핑해야 하는 특수 문장
+_REWARD_SPECIAL_KO: dict[str, str] = {
+    "3 ×1h each building, training and research speedups, 10 lv. 5 tomes of knowledge, 1 golden key":
+        "건설·훈련·연구 속도 향상 아이템(1시간) 각 3개, 5레벨 지식의 고서 10개, 황금 열쇠 1개",
+}
+
+# 괄호 안 설명
+_REWARD_PAREN_KO: dict[str, str] = {
+    "waist accessory": "허리 액세서리",
+    "shoulder accessory": "어깨 액세서리",
+    "shoulder pet": "어깨 펫",
+    "hat": "모자",
+    "brazil": "브라질",
+    "pc only": "PC 전용",
+}
+
+_TRAILING_PAREN_RE = re.compile(r"\s*\(([^()]*)\)\s*$")
+
+
+def _norm_reward_key(text: str) -> str:
+    t = text.translate(_APOSTROPHE_MAP).replace("–", "-").replace("—", "-")
+    return " ".join(t.split()).strip().lower()
+
+
+def _format_count(raw: str) -> str:
+    """'5000' → '5,000', '2,222' → '2,222' (천 단위 쉼표만 정리)."""
+    s = raw.replace(",", "").strip()
+    whole, dot, frac = s.partition(".")
+    if not whole.isdigit():
+        return raw.strip()
+    out = f"{int(whole):,}"
+    return f"{out}.{frac}" if dot and frac else out
+
+
+def _lookup_reward_unit(unit: str, game_id: str | None = None) -> tuple[str, str] | None:
+    key = _norm_reward_key(unit)
+    if game_id and game_id in _REWARD_UNIT_KO_BY_GAME:
+        hit = _REWARD_UNIT_KO_BY_GAME[game_id].get(key)
+        if hit:
+            return hit
+    if key in _REWARD_UNIT_KO:
+        return _REWARD_UNIT_KO[key]
+    if key.endswith("s") and key[:-1] in _REWARD_UNIT_KO:
+        return _REWARD_UNIT_KO[key[:-1]]
+    return None
+
+
+def _translate_reward_paren(inner: str) -> str | None:
+    key = _norm_reward_key(inner)
+    if key in _REWARD_PAREN_KO:
+        return _REWARD_PAREN_KO[key]
+    m = re.match(r"^(.+?)\s+in-game$", inner.strip(), re.IGNORECASE)
+    if m:
+        base = _REWARD_PHRASE_KO.get(_norm_reward_key(m.group(1)))
+        return f"{base or m.group(1).strip()} 인게임"
+    m = re.match(r"^one code per account from the (.+) set$", inner.strip(), re.IGNORECASE)
+    if m:
+        return f"{m.group(1)} 세트 중 계정당 1개 코드만 사용 가능"
+    return None
+
+
+def _split_reward_items(text: str) -> list[str]:
+    """괄호 밖의 ', ' · ' and ' · ' & ' 에서만 항목을 나눈다(숫자 쉼표 20,000 은 보존)."""
+    items: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth > 0:
+            depth -= 1
+        if depth == 0:
+            if ch == "," and i + 1 < n and text[i + 1].isspace():
+                items.append("".join(buf).strip())
+                buf = []
+                i += 1
+                continue
+            if ch == "&":
+                items.append("".join(buf).strip())
+                buf = []
+                i += 1
+                continue
+            if text[i:i + 5].lower() == " and ":
+                items.append("".join(buf).strip())
+                buf = []
+                i += 5
+                continue
+        buf.append(ch)
+        i += 1
+    items.append("".join(buf).strip())
+    return [x for x in items if x]
+
+
+def _translate_reward_item(item: str, game_id: str | None = None) -> str | None:
+    core = " ".join(item.translate(_APOSTROPHE_MAP).split())
+    parens: list[str] = []
+    while True:
+        m = _TRAILING_PAREN_RE.search(core)
+        if not m:
+            break
+        tr = _translate_reward_paren(m.group(1))
+        if tr is None:
+            break  # 모르는 괄호는 원문 그대로 둔다
+        parens.insert(0, tr)
+        core = core[:m.start()].strip()
+    suffix = "".join(f" ({p})" for p in parens)
+    key = _norm_reward_key(core)
+    # 1) 문장·고유 아이템 이름 통째 매핑
+    if key in _REWARD_PHRASE_KO:
+        return _REWARD_PHRASE_KO[key] + suffix
+    if key in _REWARD_SPECIAL_KO:
+        return _REWARD_SPECIAL_KO[key] + suffix
+    # 2) "20,000 Mora" · "10 Lv. 5 Tomes of Knowledge" — 수량 + 단위
+    m = re.match(r"^(\d[\d,]*(?:\.\d+)?)\s+(.+)$", core)
+    if m:
+        rest = m.group(2)
+        lv = re.match(r"^Lv\.?\s*(\d+)\s+(.+)$", rest, re.IGNORECASE)
+        if lv:
+            unit = _lookup_reward_unit(lv.group(2), game_id)
+            if unit:
+                return f"{lv.group(1)}레벨 {unit[0]} {_format_count(m.group(1))}{unit[1]}" + suffix
+        unit = _lookup_reward_unit(rest, game_id)
+        if unit:
+            return f"{unit[0]} {_format_count(m.group(1))}{unit[1]}" + suffix
+    # 3) "Candy ×100" · "Free Rubies ×330,000" — 단위 + ×수량
+    m = re.match(r"^(.+?)\s*(?:×|\s[xX]\s*)\s*(\d[\d,]*(?:\.\d+)?)$", core)
+    if m:
+        unit = _lookup_reward_unit(m.group(1), game_id)
+        if unit:
+            return f"{unit[0]} {_format_count(m.group(2))}{unit[1]}" + suffix
+    # 4) "Lv. 5 Tome of Knowledge" — 레벨 표기가 붙은 수량 없는 아이템
+    m = re.match(r"^Lv\.?\s*(\d+)\s+(.+)$", core, re.IGNORECASE)
+    if m:
+        unit = _lookup_reward_unit(m.group(2), game_id)
+        if unit:
+            return f"{m.group(1)}레벨 {unit[0]}" + suffix
+    # 5) 수량 없는 단위 이름("Golden Key", "Speedups" 등)
+    unit = _lookup_reward_unit(core, game_id)
+    if unit:
+        return unit[0] + suffix
+    return None
+
+
+def translate_reward_to_ko(text: str, game_id: str | None = None) -> str:
+    """영문 보상 원문을 규칙 기반으로 자연스러운 한국어 한 줄로 바꾼다.
+
+    예) translate_reward_to_ko("60 Primogems, 5 Adventurer's Experience", "genshin")
+        -> "원석 60개, 모험가의 경험 5개"
+    빈 문자열은 빈 문자열 그대로 돌려준다.
+    """
+    raw = " ".join(str(text or "").translate(_APOSTROPHE_MAP).split())
+    if not raw:
+        return ""
+    whole_key = _norm_reward_key(raw)
+    if whole_key in _REWARD_SPECIAL_KO:
+        return _REWARD_SPECIAL_KO[whole_key]
+    parts: list[str] = []
+    for item in _split_reward_items(raw):
+        ko = _translate_reward_item(item, game_id)
+        parts.append(ko if ko is not None else item)  # 모르는 문구는 원문 유지
+    return ", ".join(parts)
+
+
 _MONTHS = {
     "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
     "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
@@ -636,12 +1000,13 @@ def build_coupon(game_id: str, rec: dict[str, Any], src: dict[str, Any], used_me
         added = str(rec["added_at"])[:10]
     if not added:
         added = today_kst.isoformat()
+    reward_en = clean_reward(str(rec.get("reward") or ""))
     return {
         "id": f"{game_id}-{slugify(code)}"[:64].rstrip("-"),
         "game_id": game_id,
         "code": code,
-        "reward_ko": "",
-        "reward_en": clean_reward(str(rec.get("reward") or "")),
+        "reward_ko": translate_reward_to_ko(reward_en, game_id),
+        "reward_en": reward_en,
         "expires_at": exp,
         "verified": True,
         "verified_at": iso_utc(run_dt),
@@ -694,6 +1059,8 @@ def validate_feed(payload: dict[str, Any]) -> list[str]:
             errors.append(f"bad expires_at: {cid}")
         if c.get("dday") is not None and not isinstance(c.get("dday"), int):
             errors.append(f"bad dday: {cid}")
+        if not isinstance(c.get("reward_ko"), str) or not isinstance(c.get("reward_en"), str):
+            errors.append(f"reward not str: {cid}")
     return errors
 
 
@@ -946,6 +1313,12 @@ def main(argv: list[str] | None = None) -> int:
         manual_added += 1
     coupons_out.sort(key=lambda c: (c["game_id"], c["code"].upper()))
 
+    # reward_ko 자동 채우기 — 보존된 이전 피드·수동 보강분까지 reward_en 이 있으면 모두 번역
+    # (reward_en 원문은 손대지 않고, 비어 있으면 reward_ko 도 빈 문자열 유지)
+    for c in coupons_out:
+        if not str(c.get("reward_ko") or "").strip():
+            c["reward_ko"] = translate_reward_to_ko(str(c.get("reward_en") or ""), str(c.get("game_id") or ""))
+
     payload = {
         "schema_version": SCHEMA_VERSION,
         "updated_at": iso_utc(run_dt),
@@ -998,7 +1371,8 @@ def main(argv: list[str] | None = None) -> int:
     hsig = health_signature(health)
     health["signature"] = hsig
     health_written = False
-    if isinstance(prev_health, dict) and prev_health.get("signature") == hsig:
+    # health.json의 run_at·feed_signature가 실제 피드와 어긋나지 않도록, 피드를 새로 쓴 실행에서는 함께 갱신한다.
+    if isinstance(prev_health, dict) and prev_health.get("signature") == hsig and not feed_written:
         health_written = False
     else:
         write_json(health_path, health)

@@ -89,7 +89,7 @@ public/index.html              상태 안내 페이지
 - 파서 10종: `gamizm_html`, `game_guide_html`, `gachafeed_html`(페이지 내 JSON), `prydwen_html`(code-card), `gamingroute_roblox_html`, `itechguides_table_html`, `pockettactics_list_html`(대체), `brawls_wiki_html`, `kupon_html`(신규), `pocketgamer_ovenbreak_html`(신규)
 - `kupon_html`은 kupon.kr의 **‘Active codes’ 섹션에서 공식 페이지로 확인된 카드만** 수집합니다. 같은 섹션 안 `Unconfirmed codes`(아직 확인 중) 목록은 넣지 않습니다. 활성 코드 0개 안내(“No codes you can use right now”)도 정상 상태로 기록합니다.
 - 만료일이 표시된 코드는 `expires_at` + `dday`(KST 날짜 기준)가 붙고, 날짜만 공개된 출처는 그날 KST 23:59로 계산합니다. 만료가 지난 코드는 피드에서 뺍니다.
-- 보상 문구는 출처 원문(영문)을 `reward_en`에 넣습니다(`reward_ko`는 비움 — 앱은 비면 `reward_en`을 보여 줌). 출처가 보상을 안 적은 코드는 빈 문자열입니다.
+- 보상 문구는 출처 원문(영문)을 `reward_en`에 그대로 보존하고, 같은 내용을 규칙 기반 번역기 `translate_reward_to_ko(reward_en, game_id)`로 한국어 `reward_ko`에 자동으로 채웁니다(유료 API·외부 라이브러리 없이 표준 라이브러리만·100% 결정적). 게임별 공식 명칭(원석·성옥·폴리크롬·별의 소리·엘리프 등)을 쓰고, 수량은 `모라 20,000개`·`고급 모집 바우처 2장`처럼 한국어 어순으로 정리합니다. 출처가 보상을 안 적은 코드는 `reward_en`·`reward_ko` 모두 빈 문자열이고, 사전에 없는 새 문구는 깨뜨리지 않고 영문 원문을 그대로 둡니다.
 - 쿠키런: 오븐브레이크는 Pocket Gamer 문서의 “The latest … coupon codes” 목록만(4개) 수집하고 그 아래 Expired 목록은 버립니다. 페이지 `Updated on` 날짜가 `source`·`checked_label`에 남으므로 오래된 날짜면 낡은 정보로 판단할 수 있습니다.
 
 ## 수동 보강 6개 게임 (자동 출처 미확보)
@@ -142,7 +142,7 @@ public/index.html              상태 안내 페이지
 
 1. **공식 API가 없습니다.** 트래커·위키의 페이지 구조가 바뀌면 해당 파서만 고치면 됩니다(앱 업데이트 불필요). 구조가 바뀌면 파서가 `ParseError`를 내고 대체 출처로 넘어가거나 health.json에 실패가 뜹니다.
 2. **로그인·캡차 뒤 페이지는 수집하지 않습니다.** robots.txt·호스트 지연(기본 2.5초, prydwen 10초)을 지키고 순차로 1건씩 요청합니다.
-3. 자동 수집 보상은 출처 원문 그대로(영문)라 한국어 보상 문구는 아직 없습니다.
+3. 보상은 `reward_en`(출처 영문 원문)과 `reward_ko`(규칙 기반 자동 한국어 번역)를 함께 제공합니다. `reward_ko`는 `collect_live.py`의 `translate_reward_to_ko()`가 수집 때마다 자동으로 채우며(사전은 같은 파일의 `_REWARD_UNIT_KO`·`_REWARD_PHRASE_KO`), 이전 피드에서 보존된 항목도 빠짐없이 채워집니다. 새 게임·새 아이템 문구가 나오면 두 사전에 한 줄씩 추가하면 됩니다.
 4. 출처에 만료일이 없는 코드가 대부분입니다(178개 중 159개). 만료일이 없으면 `expires_at`·`dday`는 null입니다.
 5. 날짜만 공개된 만료일은 KST 23:59로 보수적으로 잡습니다 — 실제 마감 시각(UTC)과 몇 시간 차이날 수 있습니다.
 6. 출처가 모두 실패한 게임은 이전 피드의 코드를 그대로 보존하고 `health.json`에 실패를 기록합니다. 게임별 출처 실패는 워크플로를 실패시키지 않습니다(수집기 자체 오류·스키마 검증 실패만 실패).
