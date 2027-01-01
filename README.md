@@ -160,4 +160,4 @@ python3 collector/collect_live.py --cache-dir .cache                 # 저장해
 ```
 
 - Actions 탭 → **collect-coupons** → **Run workflow**(main 브랜치)로 즉시 1회 수집할 수 있습니다.
-- 저장소 Settings → Pages: **Deploy from branch → main / `/public`** 로 공개합니다.
+- GitHub Pages 게시 설정: **Deploy from a branch → `gh-pages` / `/`** (워크플로 마지막 스텝이 `public/` 3개 파일을 `gh-pages` 로 동기화). Settings → Pages 에서 `main` / `/public` 으로 바꿔도 동작합니다.

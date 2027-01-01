@@ -5,7 +5,7 @@
 #   2) public/coupons.json (앱이 읽는 피드) · public/health.json (게임·출처별 상태) 갱신
 #   3) 내용이 실제로 바뀐 경우에만 커밋/푸시
 #      (수집기는 내용이 같으면 파일을 다시 쓰지 않으므로 `git diff`가 비어 커밋이 생기지 않음)
-#   4) GitHub Pages(main / public)가 https://<계정>.github.io/tapcoupon/coupons.json 로 공개
+#   4) public/ 3개 파일을 gh-pages 브랜치로 동기화 → GitHub Pages가 https://<계정>.github.io/tapcoupon/coupons.json 로 공개
 #
 # 무료 한도: 공개 저장소는 Actions 표준 러너 무료.
 #            2시간 크론 = 하루 12회 × 실행 1분 내외 ≈ 월 12×30 = 360회 (실행 시간 약 1분 → 월 360분 내외)
@@ -55,4 +55,24 @@ jobs:
           else
             git commit -m "chore(feed): refresh coupons $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
+          fi
+
+      - name: Sync public/ to gh-pages (GitHub Pages publishes from gh-pages)
+        # Pages 는 gh-pages 브랜치(루트)에서 배포된다. main/public 이 바뀐 경우에만 gh-pages 에도 커밋·푸시.
+        run: |
+          set -e
+          git fetch --quiet origin gh-pages
+          work="$(mktemp -d)/gh-pages"
+          git worktree add --quiet --detach "$work" origin/gh-pages
+          cp public/coupons.json public/health.json public/index.html "$work"/
+          cd "$work"
+          git config user.name  "tapcoupon-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages: no changes"
+          else
+            git commit --quiet -m "chore(pages): sync feed $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push --quiet origin HEAD:gh-pages
+            echo "gh-pages: synced"
           fi
