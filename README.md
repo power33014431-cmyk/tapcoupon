@@ -1,4 +1,4 @@
-# 딱쿠폰 · TapCoupon 공개 쿠폰 피드 (`tapcoupon-feed`)
+# 딱쿠폰 · TapCoupon 공개 쿠폰 피드 (`tapcoupon`)
 
 게임 쿠폰 피드가 **2시간마다 GitHub Actions**로 자동 갱신되어 **GitHub Pages**로 공개되는 저장소입니다.
 딱쿠폰 앱은 쿠폰 목록을 앱에 굽지 않고 이 JSON 피드 1개만 읽으므로, 쿠폰이 바뀌어도 **앱 업데이트·심사가 필요 없습니다**.
@@ -7,10 +7,10 @@
 
 | 용도 | URL |
 | --- | --- |
-| **앱이 읽는 피드 (JSON)** | https://power33014431-cmyk.github.io/tapcoupon-feed/coupons.json |
-| 수집 상태 (JSON) | https://power33014431-cmyk.github.io/tapcoupon-feed/health.json |
-| 사람이 보는 상태 페이지 | https://power33014431-cmyk.github.io/tapcoupon-feed/ |
-| raw 백업 (Pages 지연 시) | https://raw.githubusercontent.com/power33014431-cmyk/tapcoupon-feed/main/public/coupons.json |
+| **앱이 읽는 피드 (JSON)** | https://power33014431-cmyk.github.io/tapcoupon/coupons.json |
+| 수집 상태 (JSON) | https://power33014431-cmyk.github.io/tapcoupon/health.json |
+| 사람이 보는 상태 페이지 | https://power33014431-cmyk.github.io/tapcoupon/ |
+| raw 백업 (Pages 지연 시) | https://raw.githubusercontent.com/power33014431-cmyk/tapcoupon/main/public/coupons.json |
 
 - 피드 계약: `collector/schema.json` (스키마 v1)
 - 갱신 주기: 2시간마다 (`cron: "0 */2 * * *"`, UTC 정각 · 하루 12회) + Actions 탭 **Run workflow** 수동 실행
