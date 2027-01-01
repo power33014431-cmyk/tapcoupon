@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "run_at": "2027-01-01T12:29:31Z",
+  "summary": {
+    "games_total": 30,
+    "games_ok": 30,
+    "games_fallback_ok": 0,
+    "games_failed": 0,
+    "games_with_active_codes": 23,
+    "active_codes_total": 178,
+    "past_expiry_skipped": 0,
+    "sources_attempted": 30,
+    "sources_ok": 30,
+    "sources_failed": 0,
+    "preserved_previous_coupons": 0,
+    "manual_coupons_total": 0,
+    "duration_sec": 49.4
+  },
+  "games": [
+    {
+      "game_id": "cookierun-kingdom",
+      "name_ko": "쿠키런: 킹덤",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-cookierun-kingdom",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/cookie-run-kingdom-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 2,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-cookierun-kingdom",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/cookie-run-kingdom-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 2,
+          "error": null,
+          "elapsed_ms": 46,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "genshin",
+      "name_ko": "원신",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-genshin",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/genshin-impact-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 10,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-genshin",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/genshin-impact-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 10,
+          "error": null,
+          "elapsed_ms": 530,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "starrail",
+      "name_ko": "붕괴: 스타레일",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-starrail",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/honkai-star-rail-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 9,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-starrail",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/honkai-star-rail-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 9,
+          "error": null,
+          "elapsed_ms": 533,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "roblox",
+      "name_ko": "로블록스",
+      "status": "ok",
+      "used_source": {
+        "id": "gamingroute-roblox",
+        "parser": "gamingroute_roblox_html",
+        "url": "https://gamingroute.com/roblox-promo-codes/",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 12,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamingroute-roblox",
+          "parser": "gamingroute_roblox_html",
+          "url": "https://gamingroute.com/roblox-promo-codes/",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 12,
+          "error": null,
+          "elapsed_ms": 351,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "nikke",
+      "name_ko": "승리의 여신: 니케",
+      "status": "ok",
+      "used_source": {
+        "id": "prydwen-nikke",
+        "parser": "prydwen_html",
+        "url": "https://prydwen.gg/nikke/codes",
+        "checked_label": "1 Jan 2027"
+      },
+      "active_codes": 6,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "prydwen-nikke",
+          "parser": "prydwen_html",
+          "url": "https://prydwen.gg/nikke/codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 6,
+          "error": null,
+          "elapsed_ms": 286,
+          "checked_label": "1 Jan 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "zzz",
+      "name_ko": "젠레스 존 제로",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-zzz",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/zenless-zone-zero-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 9,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-zzz",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/zenless-zone-zero-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 9,
+          "error": null,
+          "elapsed_ms": 521,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "fcmobile",
+      "name_ko": "EA SPORTS FC 모바일",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-fcmobile",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/ea-sports-fc-mobile-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 3,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-fcmobile",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/ea-sports-fc-mobile-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 3,
+          "error": null,
+          "elapsed_ms": 520,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "bluearchive",
+      "name_ko": "블루 아카이브",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-bluearchive",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/blue-archive-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-bluearchive",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/blue-archive-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 40,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "pubgm",
+      "name_ko": "PUBG 모바일",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-pubgm",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/pubg-mobile-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 24,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-pubgm",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/pubg-mobile-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 24,
+          "error": null,
+          "elapsed_ms": 510,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "brawlstars",
+      "name_ko": "브롤스타즈",
+      "status": "ok",
+      "used_source": {
+        "id": "brawls-wiki-brawlstars",
+        "parser": "brawls_wiki_html",
+        "url": "https://brawls.wiki/codes/",
+        "checked_label": "2027-01-01"
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": "No Brawl Stars Store Codes are active today—including for the #BrawlStarsxIShowSpeed teaser (no code announced as of Jan 1, 2027). #BPASSEMBLE is not a Store Code—claim Free Brawl Pass Plus directly inside the game (Lobby → #BPASSEMBLE → Claim Reward) before January 7, 2027. The Dec 1–24 Advent Calendar and older sushi codes have ended.",
+      "attempts": [
+        {
+          "source_id": "brawls-wiki-brawlstars",
+          "parser": "brawls_wiki_html",
+          "url": "https://brawls.wiki/codes/",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 53,
+          "checked_label": "2027-01-01",
+          "note": "No Brawl Stars Store Codes are active today—including for the #BrawlStarsxIShowSpeed teaser (no code announced as of Jan 1, 2027). #BPASSEMBLE is not a Store Code—claim Free Brawl Pass Plus directly inside the game (Lobby → #BPASSEMBLE → Claim Reward) before January 7, 2027. The Dec 1–24 Advent Calendar and older sushi codes have ended."
+        }
+      ]
+    },
+    {
+      "game_id": "pokemongo",
+      "name_ko": "포켓몬 GO",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-pokemongo",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/pokemon-go-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 2,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-pokemongo",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/pokemon-go-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 2,
+          "error": null,
+          "elapsed_ms": 606,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "clashroyale",
+      "name_ko": "클래시 로얄",
+      "status": "ok",
+      "used_source": {
+        "id": "itechguides-clashroyale",
+        "parser": "itechguides_table_html",
+        "url": "https://www.itechguides.com/clash-royale-codes/",
+        "checked_label": "2026-12-31"
+      },
+      "active_codes": 8,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "itechguides-clashroyale",
+          "parser": "itechguides_table_html",
+          "url": "https://www.itechguides.com/clash-royale-codes/",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 8,
+          "error": null,
+          "elapsed_ms": 56,
+          "checked_label": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "game_id": "freefire",
+      "name_ko": "프리 파이어",
+      "status": "ok",
+      "used_source": {
+        "id": "kupon-freefire",
+        "parser": "kupon_html",
+        "url": "https://kupon.kr/en/games/free-fire",
+        "checked_label": null
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": "No codes you can use right now — no official code is confirmed active.",
+      "attempts": [
+        {
+          "source_id": "kupon-freefire",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/free-fire",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 815,
+          "note": "No codes you can use right now — no official code is confirmed active."
+        }
+      ]
+    },
+    {
+      "game_id": "codm",
+      "name_ko": "콜 오브 듀티: 모바일",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-codm",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/call-of-duty-mobile-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 36,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-codm",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/call-of-duty-mobile-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 36,
+          "error": null,
+          "elapsed_ms": 625,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "clashofclans",
+      "name_ko": "클래시 오브 클랜",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-clashofclans",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/clash-of-clans-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": "There are no active codes for this game right now.",
+      "attempts": [
+        {
+          "source_id": "gamizm-clashofclans",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/clash-of-clans-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 517,
+          "checked_label": "January 1, 2027",
+          "note": "There are no active codes for this game right now."
+        }
+      ]
+    },
+    {
+      "game_id": "survivor",
+      "name_ko": "탕탕특공대",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-survivor",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/survivorio-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 2,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-survivor",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/survivorio-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 2,
+          "error": null,
+          "elapsed_ms": 513,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "cookierun-ovenbreak",
+      "name_ko": "쿠키런: 오븐브레이크",
+      "status": "ok",
+      "used_source": {
+        "id": "pocketgamer-ovenbreak",
+        "parser": "pocketgamer_ovenbreak_html",
+        "url": "https://www.pocketgamer.com/cookie-run-ovenbreak/coupon-codes/",
+        "checked_label": "December 20th, 2026"
+      },
+      "active_codes": 4,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "pocketgamer-ovenbreak",
+          "parser": "pocketgamer_ovenbreak_html",
+          "url": "https://www.pocketgamer.com/cookie-run-ovenbreak/coupon-codes/",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 4,
+          "error": null,
+          "elapsed_ms": 49,
+          "checked_label": "December 20th, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "mushroom",
+      "name_ko": "버섯커 키우기",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-mushroom",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/legend-of-mushroom-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 22,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-mushroom",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/legend-of-mushroom-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 22,
+          "error": null,
+          "elapsed_ms": 41,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "trickcal",
+      "name_ko": "트릭컬 리바이브",
+      "status": "ok",
+      "used_source": {
+        "id": "gachafeed-trickcal",
+        "parser": "gachafeed_html",
+        "url": "https://gachafeed.moe/trickcal/codes/",
+        "checked_label": "Jan 1, 2027, 11:33 AM UTC"
+      },
+      "active_codes": 3,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gachafeed-trickcal",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/trickcal/codes/",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 3,
+          "error": null,
+          "elapsed_ms": 97,
+          "checked_label": "Jan 1, 2027, 11:33 AM UTC"
+        }
+      ]
+    },
+    {
+      "game_id": "mlbb",
+      "name_ko": "모바일 레전드: 뱅뱅",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-mlbb",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/mobile-legends-bang-bang-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 3,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-mlbb",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/mobile-legends-bang-bang-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 3,
+          "error": null,
+          "elapsed_ms": 617,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "arknights",
+      "name_ko": "아크나이츠",
+      "status": "ok",
+      "used_source": {
+        "id": "gachafeed-arknights",
+        "parser": "gachafeed_html",
+        "url": "https://gachafeed.moe/arknights/codes/",
+        "checked_label": "Jan 1, 2027, 11:33 AM UTC"
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gachafeed-arknights",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/arknights/codes/",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 79,
+          "checked_label": "Jan 1, 2027, 11:33 AM UTC"
+        }
+      ]
+    },
+    {
+      "game_id": "wuwa",
+      "name_ko": "명조: 워더링 웨이브",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-wuwa",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/wuthering-waves-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 1,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-wuwa",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/wuthering-waves-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 1,
+          "error": null,
+          "elapsed_ms": 551,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "rok",
+      "name_ko": "라이즈 오브 킹덤즈",
+      "status": "ok",
+      "used_source": {
+        "id": "gamizm-rok",
+        "parser": "gamizm_html",
+        "url": "https://gamizm.com/en/rise-of-kingdoms-codes",
+        "checked_label": "January 1, 2027"
+      },
+      "active_codes": 4,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gamizm-rok",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/rise-of-kingdoms-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 4,
+          "error": null,
+          "elapsed_ms": 516,
+          "checked_label": "January 1, 2027"
+        }
+      ]
+    },
+    {
+      "game_id": "sevenknights",
+      "name_ko": "세븐나이츠 키우기",
+      "status": "ok",
+      "used_source": {
+        "id": "kupon-sevenknights",
+        "parser": "kupon_html",
+        "url": "https://kupon.kr/en/games/seven-knights-idle-adventure",
+        "checked_label": "Jan 1, 2027, 9:01 PM KST"
+      },
+      "active_codes": 3,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "kupon-sevenknights",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/seven-knights-idle-adventure",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 3,
+          "error": null,
+          "elapsed_ms": 1532,
+          "checked_label": "Jan 1, 2027, 9:01 PM KST"
+        }
+      ]
+    },
+    {
+      "game_id": "endfield",
+      "name_ko": "명일방주: 엔드필드",
+      "status": "ok",
+      "used_source": {
+        "id": "kupon-endfield",
+        "parser": "kupon_html",
+        "url": "https://kupon.kr/en/games/arknights-endfield",
+        "checked_label": "Dec 29, 2026, 10:41 PM KST"
+      },
+      "active_codes": 2,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "kupon-endfield",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/arknights-endfield",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 2,
+          "error": null,
+          "elapsed_ms": 983,
+          "checked_label": "Dec 29, 2026, 10:41 PM KST"
+        }
+      ]
+    },
+    {
+      "game_id": "umamusume",
+      "name_ko": "우마무스메 프리티 더비",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-umamusume",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/umamusume-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-umamusume",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/umamusume-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 51,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "epicseven",
+      "name_ko": "에픽세븐",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-epicseven",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/epic-seven-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 8,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-epicseven",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/epic-seven-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 8,
+          "error": null,
+          "elapsed_ms": 40,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "summonerswar",
+      "name_ko": "서머너즈 워: 천공의 아레나",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-summonerswar",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/summoners-war-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 1,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-summonerswar",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/summoners-war-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 1,
+          "error": null,
+          "elapsed_ms": 41,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "afkjourney",
+      "name_ko": "AFK 저니",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-afkjourney",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/afk-journey-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 0,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-afkjourney",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/afk-journey-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 0,
+          "error": null,
+          "elapsed_ms": 40,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    },
+    {
+      "game_id": "browndust2",
+      "name_ko": "브라운더스트2",
+      "status": "ok",
+      "used_source": {
+        "id": "gameguide-browndust2",
+        "parser": "game_guide_html",
+        "url": "https://www.game.guide/brown-dust-2-codes",
+        "checked_label": "December 31, 2026"
+      },
+      "active_codes": 4,
+      "past_expiry_skipped": 0,
+      "preserved_previous": 0,
+      "note": null,
+      "attempts": [
+        {
+          "source_id": "gameguide-browndust2",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/brown-dust-2-codes",
+          "role": "primary",
+          "http_status": 200,
+          "ok": true,
+          "parsed": 4,
+          "error": null,
+          "elapsed_ms": 38,
+          "checked_label": "December 31, 2026"
+        }
+      ]
+    }
+  ],
+  "feed_signature": "2add26cc0ca1bc7c133b90084f19d15dddcfeab35d3a9b9b985a770c77e8b37d",
+  "signature": "6d34132cd13a6c983877718ec3c5417c9b98e3073013a57dc3e237c5471ee386"
+}

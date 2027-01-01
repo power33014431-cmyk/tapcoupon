@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>딱쿠폰 · TapCoupon 공개 피드</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+         margin: 0; padding: 24px 16px; line-height: 1.55; max-width: 720px; margin-inline: auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 6px 0; }
+  .card { border: 1px solid #8884; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+  .num { font-weight: 700; }
+  a { color: #2563eb; }
+  code { background: #8881; padding: 1px 5px; border-radius: 5px; }
+  .muted { opacity: .72; font-size: 13px; }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>딱쿠폰 · TapCoupon 공개 쿠폰 피드</h1>
+<p class="muted">게임 쿠폰 피드가 2시간마다 자동으로 갱신됩니다. 앱은 아래 JSON 하나만 읽습니다.</p>
+
+<div class="card" id="status">
+  <p>상태 불러오는 중…</p>
+</div>
+
+<div class="card">
+  <p><strong>피드 파일</strong></p>
+  <ul>
+    <li><a href="./coupons.json">coupons.json</a> — 게임·쿠폰 피드 (스키마 v1)</li>
+    <li><a href="./health.json">health.json</a> — 게임·출처별 수집 상태와 막힌 이유</li>
+  </ul>
+  <p class="muted">앱/개발자용: <code>https://power33014431-cmyk.github.io/tapcoupon/coupons.json</code></p>
+</div>
+
+<div class="card">
+  <p><strong>수집 원칙</strong></p>
+  <ul>
+    <li>공개된 트래커·위키·뉴스 페이지의 활성 코드만 읽습니다. 로그인·캡차 뒤는 수집하지 않습니다.</li>
+    <li>호스트별로 천천히(기본 2.5초, prydwen.gg 10초) 순차 요청하고 robots.txt를 지킵니다.</li>
+    <li>출처가 일시에 막히면 이전에 확인한 쿠폰을 보존하고 health.json에 기록합니다.</li>
+  </ul>
+</div>
+
+<script>
+(async function () {
+  const box = document.getElementById('status');
+  try {
+    const h = await (await fetch('./health.json', { cache: 'no-store' })).json();
+    const s = h.summary || {};
+    const f = await (await fetch('./coupons.json', { cache: 'no-store' })).json();
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    box.innerHTML =
+      '<p><strong>마지막 수집</strong> ' + esc((h.run_at || '').replace('T', ' ').replace('Z', ' UTC')) + '</p>' +
+      '<p>게임 <span class="num">' + esc(s.games_total) + '</span>개 · 자동 수집 성공 <span class="num">' +
+        esc((s.games_ok || 0) + (s.games_fallback_ok || 0)) + '</span> · 실패 <span class="num">' + esc(s.games_failed) + '</span></p>' +
+      '<p>활성 쿠폰 <span class="num">' + esc(s.active_codes_total) + '</span>개 · 쿠폰 있는 게임 <span class="num">' +
+        esc(s.games_with_active_codes) + '</span>/' + esc(s.games_total) + '</p>' +
+      '<p class="muted">피드 기준일 ' + esc(f.check_date || '') + ' · 갱신 시각 ' + esc(f.updated_at || '') + '</p>';
+  } catch (e) {
+    box.innerHTML = '<p>상태를 불러오지 못했습니다. <a href="./health.json">health.json</a>을 직접 열어 보세요.</p>';
+  }
+})();
+</script>
+</body>
+</html>
