@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ddakcoupon.example/feed.schema.json",
+  "title": "딱쿠폰 쿠폰 피드 (TapCoupon coupons feed)",
+  "description": "앱이 시작할 때 읽는 정적 JSON 피드. 앱 업데이트 없이 쿠폰이 갱신되게 하는 단일 계약(contract).",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "check_date", "games", "coupons"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "피드를 마지막으로 생성한 시각(UTC ISO 8601)"
+    },
+    "check_date": {
+      "type": "string",
+      "format": "date",
+      "description": "사람이 원문 출처를 확인한 기준일 (YYYY-MM-DD)"
+    },
+    "source": {
+      "type": "string",
+      "description": "피드를 제공하는 주소 (GitHub Pages / Supabase Storage URL)"
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name_ko", "name_en", "category", "monogram"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name_ko": { "type": "string" },
+          "name_en": { "type": "string" },
+          "monogram": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3,
+            "description": "저작권 침해 없는 색상·모노그램 배지용 이니셜"
+          },
+          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "category": {
+            "type": "string",
+            "enum": ["rpg", "subculture", "casual", "sports", "global"]
+          },
+          "popularity": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "redeem_url": {
+            "type": ["string", "null"],
+            "format": "uri",
+            "description": "게임사 공식 교환 페이지만. 없으면 null(게임 내 입력)"
+          },
+          "how_ko": { "type": "string" },
+          "how_en": { "type": "string" }
+        }
+      }
+    },
+    "coupons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "game_id", "code", "verified"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "game_id": { "type": "string" },
+          "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+          "reward_ko": { "type": "string" },
+          "reward_en": { "type": "string" },
+          "expires_at": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "게임사가 밝힌 종료 시각. 미공개면 null"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "true = 실제 확인(공개 출처·트래커에서 활성 확인) / false = 시안 예시"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "이 상태를 마지막으로 확인한 시각(UTC ISO 8601). 자동 수집이면 수집 실행 시각"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": ["auto", "manual"],
+            "description": "auto = 공개 출처 자동 수집 / manual = 사람이 원문을 확인해 보강"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "코드를 확인한 공개 출처 URL"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "수집 시점에 활성(사용 가능)으로 확인된 코드인지"
+          },
+          "dday": {
+            "type": ["integer", "null"],
+            "description": "만료일까지 남은 일수(KST 날짜, check_date 기준). 만료일 미공개면 null"
+          },
+          "expired": {
+            "type": "boolean",
+            "description": "수집기가 expires_at을 지난 코드에 붙이는 계산값"
+          },
+          "source": { "type": "string", "description": "확인 출처 요약" },
+          "added_at": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

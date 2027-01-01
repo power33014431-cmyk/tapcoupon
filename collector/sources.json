@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "description": "딱쿠폰(TapCoupon) 30개 게임 실전 자동 수집 소스 매핑. 2027-01-01 직접 접속(HTTP 200)·파싱 확인분만 등록했다. (기존 20개 + 자동 확장 10개 편입)",
+  "policy": {
+    "user_agent": "TapCouponCollector/1.0 (coupon feed updater)",
+    "default_host_delay_sec": 2.5,
+    "host_delays_sec": {
+      "prydwen.gg": 10.0
+    },
+    "timeout_sec": 20,
+    "max_attempts_per_source": 2,
+    "note": "호스트별로 순차 1건씩, 이전 요청에서 delay 이상 지난 뒤에만 요청한다. robots.txt는 2027-01-01 확인: gamizm.com(/izm/ 제외)·game.guide(/api/ 제외)·gachafeed.moe·gamingroute.com(/wp-admin/ 제외)·pockettactics.com(/wp-admin/ 제외)·brawls.wiki·prydwen.gg(Crawl-delay 10)·pocketgamer.com(Allow /)·kupon.kr(Allow /, /admin·/my·/community/write·/api/games/*/unverified·/r/·/api/r/·/out 제외, AI 크롤러 목록 차단은 우리 UA TapCouponCollector/1.0에 해당 없음) 모두 수집 경로 허용."
+  },
+  "games": [
+    {
+      "game_id": "cookierun-kingdom",
+      "name_ko": "쿠키런: 킹덤",
+      "name_en": "CookieRun: Kingdom",
+      "popularity": 97,
+      "sources": [
+        {
+          "id": "gameguide-cookierun-kingdom",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/cookie-run-kingdom-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "genshin",
+      "name_ko": "원신",
+      "name_en": "Genshin Impact",
+      "popularity": 96,
+      "sources": [
+        {
+          "id": "gamizm-genshin",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/genshin-impact-codes",
+          "role": "primary"
+        },
+        {
+          "id": "gameguide-genshin",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/genshin-impact-codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "starrail",
+      "name_ko": "붕괴: 스타레일",
+      "name_en": "Honkai: Star Rail",
+      "popularity": 93,
+      "sources": [
+        {
+          "id": "gamizm-starrail",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/honkai-star-rail-codes",
+          "role": "primary"
+        },
+        {
+          "id": "gameguide-starrail",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/honkai-star-rail-codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "roblox",
+      "name_ko": "로블록스",
+      "name_en": "Roblox",
+      "popularity": 92,
+      "sources": [
+        {
+          "id": "gamingroute-roblox",
+          "parser": "gamingroute_roblox_html",
+          "url": "https://gamingroute.com/roblox-promo-codes/",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "nikke",
+      "name_ko": "승리의 여신: 니케",
+      "name_en": "Goddess of Victory: NIKKE",
+      "popularity": 91,
+      "sources": [
+        {
+          "id": "prydwen-nikke",
+          "parser": "prydwen_html",
+          "url": "https://prydwen.gg/nikke/codes",
+          "role": "primary"
+        },
+        {
+          "id": "gachafeed-nikke",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/nikke/codes/",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "zzz",
+      "name_ko": "젠레스 존 제로",
+      "name_en": "Zenless Zone Zero",
+      "popularity": 90,
+      "sources": [
+        {
+          "id": "gamizm-zzz",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/zenless-zone-zero-codes",
+          "role": "primary"
+        },
+        {
+          "id": "gameguide-zzz",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/zenless-zone-zero-codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "fcmobile",
+      "name_ko": "EA SPORTS FC 모바일",
+      "name_en": "EA SPORTS FC Mobile",
+      "popularity": 89,
+      "sources": [
+        {
+          "id": "gamizm-fcmobile",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/ea-sports-fc-mobile-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "bluearchive",
+      "name_ko": "블루 아카이브",
+      "name_en": "Blue Archive",
+      "popularity": 88,
+      "sources": [
+        {
+          "id": "gameguide-bluearchive",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/blue-archive-codes",
+          "role": "primary"
+        },
+        {
+          "id": "gachafeed-bluearchive",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/bluearchive/codes/",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "pubgm",
+      "name_ko": "PUBG 모바일",
+      "name_en": "PUBG MOBILE",
+      "popularity": 88,
+      "sources": [
+        {
+          "id": "gamizm-pubgm",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/pubg-mobile-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "brawlstars",
+      "name_ko": "브롤스타즈",
+      "name_en": "Brawl Stars",
+      "popularity": 87,
+      "sources": [
+        {
+          "id": "brawls-wiki-brawlstars",
+          "parser": "brawls_wiki_html",
+          "url": "https://brawls.wiki/codes/",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "pokemongo",
+      "name_ko": "포켓몬 GO",
+      "name_en": "Pokémon GO",
+      "popularity": 86,
+      "sources": [
+        {
+          "id": "gamizm-pokemongo",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/pokemon-go-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "clashroyale",
+      "name_ko": "클래시 로얄",
+      "name_en": "Clash Royale",
+      "popularity": 85,
+      "sources": [
+        {
+          "id": "itechguides-clashroyale",
+          "parser": "itechguides_table_html",
+          "url": "https://www.itechguides.com/clash-royale-codes/",
+          "role": "primary"
+        },
+        {
+          "id": "pockettactics-clashroyale",
+          "parser": "pockettactics_list_html",
+          "url": "https://www.pockettactics.com/clash-royale/codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "freefire",
+      "name_ko": "프리 파이어",
+      "name_en": "Free Fire",
+      "popularity": 85,
+      "sources": [
+        {
+          "id": "kupon-freefire",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/free-fire",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "codm",
+      "name_ko": "콜 오브 듀티: 모바일",
+      "name_en": "Call of Duty: Mobile",
+      "popularity": 84,
+      "sources": [
+        {
+          "id": "gamizm-codm",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/call-of-duty-mobile-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "clashofclans",
+      "name_ko": "클래시 오브 클랜",
+      "name_en": "Clash of Clans",
+      "popularity": 84,
+      "sources": [
+        {
+          "id": "gamizm-clashofclans",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/clash-of-clans-codes",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "survivor",
+      "name_ko": "탕탕특공대",
+      "name_en": "Survivor!.io",
+      "popularity": 83,
+      "sources": [
+        {
+          "id": "gamizm-survivor",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/survivorio-codes",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "cookierun-ovenbreak",
+      "name_ko": "쿠키런: 오븐브레이크",
+      "name_en": "CookieRun: OvenBreak",
+      "popularity": 82,
+      "sources": [
+        {
+          "id": "pocketgamer-ovenbreak",
+          "parser": "pocketgamer_ovenbreak_html",
+          "url": "https://www.pocketgamer.com/cookie-run-ovenbreak/coupon-codes/",
+          "role": "primary",
+          "note": "Pocket Gamer 'The latest Cookie Run: OvenBreak coupon codes' 목록(Expired 아래는 제외). 페이지 'Updated on' 날짜가 오래되면 health의 checked_label로 확인."
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "mushroom",
+      "name_ko": "버섯커 키우기",
+      "name_en": "Legend of Mushroom",
+      "popularity": 81,
+      "sources": [
+        {
+          "id": "gameguide-mushroom",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/legend-of-mushroom-codes",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "trickcal",
+      "name_ko": "트릭컬 리바이브",
+      "name_en": "Trickcal Revive",
+      "popularity": 80,
+      "sources": [
+        {
+          "id": "gachafeed-trickcal",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/trickcal/codes/",
+          "role": "primary"
+        },
+        {
+          "id": "gameguide-trickcal",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/trickcal-codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "mlbb",
+      "name_ko": "모바일 레전드: 뱅뱅",
+      "name_en": "Mobile Legends: Bang Bang",
+      "popularity": 80,
+      "sources": [
+        {
+          "id": "gamizm-mlbb",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/mobile-legends-bang-bang-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "arknights",
+      "name_ko": "아크나이츠",
+      "name_en": "Arknights",
+      "popularity": 79,
+      "sources": [
+        {
+          "id": "gachafeed-arknights",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/arknights/codes/",
+          "role": "primary"
+        },
+        {
+          "id": "gameguide-arknights",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/arknights-codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "wuwa",
+      "name_ko": "명조: 워더링 웨이브",
+      "name_en": "Wuthering Waves",
+      "popularity": 78,
+      "sources": [
+        {
+          "id": "gamizm-wuwa",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/wuthering-waves-codes",
+          "role": "primary"
+        },
+        {
+          "id": "gameguide-wuwa",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/wuthering-waves-codes",
+          "role": "fallback"
+        }
+      ]
+    },
+    {
+      "game_id": "rok",
+      "name_ko": "라이즈 오브 킹덤즈",
+      "name_en": "Rise of Kingdoms",
+      "popularity": 78,
+      "sources": [
+        {
+          "id": "gamizm-rok",
+          "parser": "gamizm_html",
+          "url": "https://gamizm.com/en/rise-of-kingdoms-codes",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "sevenknights",
+      "name_ko": "세븐나이츠 키우기",
+      "name_en": "Seven Knights Idle Adventure",
+      "popularity": 77,
+      "sources": [
+        {
+          "id": "kupon-sevenknights",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/seven-knights-idle-adventure",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "endfield",
+      "name_ko": "명일방주: 엔드필드",
+      "name_en": "Arknights: Endfield",
+      "popularity": 76,
+      "sources": [
+        {
+          "id": "kupon-endfield",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/arknights-endfield",
+          "role": "primary"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "umamusume",
+      "name_ko": "우마무스메 프리티 더비",
+      "name_en": "Umamusume: Pretty Derby",
+      "popularity": 74,
+      "sources": [
+        {
+          "id": "gameguide-umamusume",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/umamusume-codes",
+          "role": "primary"
+        },
+        {
+          "id": "gachafeed-umamusume",
+          "parser": "gachafeed_html",
+          "url": "https://gachafeed.moe/umamusume/codes/",
+          "role": "fallback"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "epicseven",
+      "name_ko": "에픽세븐",
+      "name_en": "Epic Seven",
+      "popularity": 73,
+      "sources": [
+        {
+          "id": "gameguide-epicseven",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/epic-seven-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "summonerswar",
+      "name_ko": "서머너즈 워: 천공의 아레나",
+      "name_en": "Summoners War: Sky Arena",
+      "popularity": 72,
+      "sources": [
+        {
+          "id": "gameguide-summonerswar",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/summoners-war-codes",
+          "role": "primary"
+        },
+        {
+          "id": "kupon-summonerswar",
+          "parser": "kupon_html",
+          "url": "https://kupon.kr/en/games/summoners-war",
+          "role": "fallback"
+        }
+      ],
+      "source_checked": "2027-01-01"
+    },
+    {
+      "game_id": "afkjourney",
+      "name_ko": "AFK 저니",
+      "name_en": "AFK Journey",
+      "popularity": 71,
+      "sources": [
+        {
+          "id": "gameguide-afkjourney",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/afk-journey-codes",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "game_id": "browndust2",
+      "name_ko": "브라운더스트2",
+      "name_en": "Brown Dust 2",
+      "popularity": 70,
+      "sources": [
+        {
+          "id": "gameguide-browndust2",
+          "parser": "game_guide_html",
+          "url": "https://www.game.guide/brown-dust-2-codes",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "auto_expand_candidates": [],
+  "manual_check": [
+    {
+      "game_id": "maplestorym",
+      "name_ko": "메이플스토리M",
+      "reason": "이번 조사에서 접근 가능한 공개 자동 출처를 확인하지 못함"
+    },
+    {
+      "game_id": "dnfm",
+      "name_ko": "던전앤파이터 모바일",
+      "reason": "이번 조사에서 접근 가능한 공개 자동 출처를 확인하지 못함"
+    },
+    {
+      "game_id": "lineagem",
+      "name_ko": "리니지M",
+      "reason": "이번 조사에서 접근 가능한 공개 자동 출처를 확인하지 못함"
+    },
+    {
+      "game_id": "odin",
+      "name_ko": "오딘: 발할라 라이징",
+      "reason": "이번 조사에서 접근 가능한 공개 자동 출처를 확인하지 못함"
+    },
+    {
+      "game_id": "nightcrows",
+      "name_ko": "나이트 크로우",
+      "reason": "이번 조사에서 접근 가능한 공개 자동 출처를 확인하지 못함"
+    },
+    {
+      "game_id": "hit2",
+      "name_ko": "히트2",
+      "reason": "이번 조사에서 접근 가능한 공개 자동 출처를 확인하지 못함"
+    }
+  ],
+  "blocked_sources": [
+    {
+      "url": "https://genshin-impact.fandom.com/wiki/Promotional_Code",
+      "http": 403,
+      "note": "Fandom HTML 403. 같은 위키의 api.php(prop=wikitext)는 200이지만 이번 핵심 파서에는 쓰지 않음."
+    },
+    {
+      "url": "https://www.reddit.com/r/Genshin_Impact/",
+      "http": 403,
+      "note": "Reddit 403 — 사용하지 않음."
+    },
+    {
+      "url": "https://royaleapi.com/free?lang=en",
+      "http": 403,
+      "note": "RoyaleAPI 403 — 사용하지 않음."
+    },
+    {
+      "url": "https://gamecodefuz.com/codes/cookie-run-ovenbreak",
+      "http": 403,
+      "note": "403 — 사용하지 않음."
+    },
+    {
+      "url": "https://www.couponwang.com/en/game/cookie-run-ovenbreak",
+      "http": 403,
+      "note": "403 — 사용하지 않음."
+    },
+    {
+      "url": "https://prydwen.gg/<game>/codes (짧은 간격 연속 요청)",
+      "http": 403,
+      "note": "연속 요청 시 403. robots.txt Crawl-delay: 10 준수(host_delays_sec에 10초 설정)."
+    },
+    {
+      "url": "https://prydwen.gg/afk-journey/codes",
+      "http": 200,
+      "note": "페이지는 200이나 'Last updated: 23/June/2026'로 6개월 묵은 목록이라 사용하지 않음."
+    },
+    {
+      "url": "https://www.pocketgamer.com/<game>/codes/ (Brawl Stars 등 일부 게임)",
+      "http": 200,
+      "note": "코드 문서가 아니라 게임 허브(최신 기사 목록)가 나와 사용하지 않음."
+    },
+    {
+      "url": "https://www.game.guide/<game>-codes (brawl-stars, clash-royale, roblox, free-fire, survivor-io 등)",
+      "http": 404,
+      "note": "해당 게임 문서 없음(404)."
+    }
+  ],
+  "auto_expand_note": "기존 자동 확장 후보 10개는 2027-01-01 전부 games로 편입했다."
+}
