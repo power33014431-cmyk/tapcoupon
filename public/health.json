@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "run_at": "2027-01-01T22:29:30Z",
+  "run_at": "2027-01-02T00:42:49Z",
   "summary": {
     "games_total": 30,
     "games_ok": 30,
     "games_fallback_ok": 0,
     "games_failed": 0,
     "games_with_active_codes": 23,
-    "active_codes_total": 177,
+    "active_codes_total": 175,
     "past_expiry_skipped": 0,
     "sources_attempted": 30,
     "sources_ok": 30,
     "sources_failed": 0,
     "preserved_previous_coupons": 0,
     "manual_coupons_total": 0,
-    "duration_sec": 50.7
+    "duration_sec": 50.2
   },
   "games": [
     {
@@ -41,7 +41,7 @@
           "ok": true,
           "parsed": 2,
           "error": null,
-          "elapsed_ms": 392,
+          "elapsed_ms": 252,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -70,7 +70,7 @@
           "ok": true,
           "parsed": 10,
           "error": null,
-          "elapsed_ms": 540,
+          "elapsed_ms": 619,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -99,7 +99,7 @@
           "ok": true,
           "parsed": 9,
           "error": null,
-          "elapsed_ms": 516,
+          "elapsed_ms": 532,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -128,7 +128,7 @@
           "ok": true,
           "parsed": 12,
           "error": null,
-          "elapsed_ms": 446,
+          "elapsed_ms": 313,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -157,7 +157,7 @@
           "ok": true,
           "parsed": 6,
           "error": null,
-          "elapsed_ms": 425,
+          "elapsed_ms": 264,
           "checked_label": "1 Jan 2027"
         }
       ]
@@ -186,7 +186,7 @@
           "ok": true,
           "parsed": 8,
           "error": null,
-          "elapsed_ms": 781,
+          "elapsed_ms": 1009,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -215,7 +215,7 @@
           "ok": true,
           "parsed": 3,
           "error": null,
-          "elapsed_ms": 590,
+          "elapsed_ms": 525,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -228,7 +228,7 @@
         "id": "gameguide-bluearchive",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/blue-archive-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
       "active_codes": 0,
       "past_expiry_skipped": 0,
@@ -244,8 +244,8 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 137,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 49,
+          "checked_label": "January 1, 2027"
         }
       ]
     },
@@ -273,7 +273,7 @@
           "ok": true,
           "parsed": 24,
           "error": null,
-          "elapsed_ms": 479,
+          "elapsed_ms": 536,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -302,7 +302,7 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 131,
+          "elapsed_ms": 165,
           "checked_label": "2027-01-01",
           "note": "No Brawl Stars Store Codes are active today—including for the #BrawlStarsxIShowSpeed teaser (no code announced as of Jan 1, 2027). #BPASSEMBLE is not a Store Code—claim Free Brawl Pass Plus directly inside the game (Lobby → #BPASSEMBLE → Claim Reward) before January 7, 2027. The Dec 1–24 Advent Calendar and older sushi codes have ended."
         }
@@ -332,7 +332,7 @@
           "ok": true,
           "parsed": 2,
           "error": null,
-          "elapsed_ms": 610,
+          "elapsed_ms": 618,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -361,7 +361,7 @@
           "ok": true,
           "parsed": 8,
           "error": null,
-          "elapsed_ms": 207,
+          "elapsed_ms": 138,
           "checked_label": "2026-12-31"
         }
       ]
@@ -390,7 +390,7 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 1304,
+          "elapsed_ms": 1364,
           "note": "No codes you can use right now — no official code is confirmed active."
         }
       ]
@@ -419,7 +419,7 @@
           "ok": true,
           "parsed": 36,
           "error": null,
-          "elapsed_ms": 583,
+          "elapsed_ms": 530,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -448,7 +448,7 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 524,
+          "elapsed_ms": 523,
           "checked_label": "January 1, 2027",
           "note": "There are no active codes for this game right now."
         }
@@ -478,7 +478,7 @@
           "ok": true,
           "parsed": 2,
           "error": null,
-          "elapsed_ms": 504,
+          "elapsed_ms": 533,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -507,7 +507,7 @@
           "ok": true,
           "parsed": 4,
           "error": null,
-          "elapsed_ms": 134,
+          "elapsed_ms": 54,
           "checked_label": "December 20th, 2026"
         }
       ]
@@ -520,7 +520,7 @@
         "id": "gameguide-mushroom",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/legend-of-mushroom-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
       "active_codes": 22,
       "past_expiry_skipped": 0,
@@ -536,8 +536,8 @@
           "ok": true,
           "parsed": 22,
           "error": null,
-          "elapsed_ms": 145,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 47,
+          "checked_label": "January 1, 2027"
         }
       ]
     },
@@ -549,7 +549,7 @@
         "id": "gachafeed-trickcal",
         "parser": "gachafeed_html",
         "url": "https://gachafeed.moe/trickcal/codes/",
-        "checked_label": "Jan 1, 2027, 7:22 PM UTC"
+        "checked_label": "Jan 1, 2027, 11:17 PM UTC"
       },
       "active_codes": 3,
       "past_expiry_skipped": 0,
@@ -565,8 +565,8 @@
           "ok": true,
           "parsed": 3,
           "error": null,
-          "elapsed_ms": 199,
-          "checked_label": "Jan 1, 2027, 7:22 PM UTC"
+          "elapsed_ms": 190,
+          "checked_label": "Jan 1, 2027, 11:17 PM UTC"
         }
       ]
     },
@@ -594,7 +594,7 @@
           "ok": true,
           "parsed": 3,
           "error": null,
-          "elapsed_ms": 494,
+          "elapsed_ms": 611,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -607,7 +607,7 @@
         "id": "gachafeed-arknights",
         "parser": "gachafeed_html",
         "url": "https://gachafeed.moe/arknights/codes/",
-        "checked_label": "Jan 1, 2027, 7:22 PM UTC"
+        "checked_label": "Jan 1, 2027, 11:17 PM UTC"
       },
       "active_codes": 0,
       "past_expiry_skipped": 0,
@@ -623,8 +623,8 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 175,
-          "checked_label": "Jan 1, 2027, 7:22 PM UTC"
+          "elapsed_ms": 159,
+          "checked_label": "Jan 1, 2027, 11:17 PM UTC"
         }
       ]
     },
@@ -652,7 +652,7 @@
           "ok": true,
           "parsed": 1,
           "error": null,
-          "elapsed_ms": 506,
+          "elapsed_ms": 533,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -681,7 +681,7 @@
           "ok": true,
           "parsed": 4,
           "error": null,
-          "elapsed_ms": 494,
+          "elapsed_ms": 617,
           "checked_label": "January 1, 2027"
         }
       ]
@@ -694,7 +694,7 @@
         "id": "kupon-sevenknights",
         "parser": "kupon_html",
         "url": "https://kupon.kr/en/games/seven-knights-idle-adventure",
-        "checked_label": "Jan 2, 2027, 6:21 AM KST"
+        "checked_label": "Jan 2, 2027, 9:22 AM KST"
       },
       "active_codes": 3,
       "past_expiry_skipped": 0,
@@ -710,8 +710,8 @@
           "ok": true,
           "parsed": 3,
           "error": null,
-          "elapsed_ms": 1617,
-          "checked_label": "Jan 2, 2027, 6:21 AM KST"
+          "elapsed_ms": 1236,
+          "checked_label": "Jan 2, 2027, 9:22 AM KST"
         }
       ]
     },
@@ -739,7 +739,7 @@
           "ok": true,
           "parsed": 2,
           "error": null,
-          "elapsed_ms": 1406,
+          "elapsed_ms": 960,
           "checked_label": "Dec 29, 2026, 10:41 PM KST"
         }
       ]
@@ -752,7 +752,7 @@
         "id": "gameguide-umamusume",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/umamusume-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
       "active_codes": 0,
       "past_expiry_skipped": 0,
@@ -768,8 +768,8 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 135,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 165,
+          "checked_label": "January 1, 2027"
         }
       ]
     },
@@ -781,9 +781,9 @@
         "id": "gameguide-epicseven",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/epic-seven-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
-      "active_codes": 8,
+      "active_codes": 5,
       "past_expiry_skipped": 0,
       "preserved_previous": 0,
       "note": null,
@@ -795,10 +795,10 @@
           "role": "primary",
           "http_status": 200,
           "ok": true,
-          "parsed": 8,
+          "parsed": 5,
           "error": null,
-          "elapsed_ms": 131,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 142,
+          "checked_label": "January 1, 2027"
         }
       ]
     },
@@ -810,9 +810,9 @@
         "id": "gameguide-summonerswar",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/summoners-war-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
-      "active_codes": 1,
+      "active_codes": 2,
       "past_expiry_skipped": 0,
       "preserved_previous": 0,
       "note": null,
@@ -824,10 +824,10 @@
           "role": "primary",
           "http_status": 200,
           "ok": true,
-          "parsed": 1,
+          "parsed": 2,
           "error": null,
-          "elapsed_ms": 149,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 179,
+          "checked_label": "January 1, 2027"
         }
       ]
     },
@@ -839,7 +839,7 @@
         "id": "gameguide-afkjourney",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/afk-journey-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
       "active_codes": 0,
       "past_expiry_skipped": 0,
@@ -855,8 +855,8 @@
           "ok": true,
           "parsed": 0,
           "error": null,
-          "elapsed_ms": 138,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 35,
+          "checked_label": "January 1, 2027"
         }
       ]
     },
@@ -868,7 +868,7 @@
         "id": "gameguide-browndust2",
         "parser": "game_guide_html",
         "url": "https://www.game.guide/brown-dust-2-codes",
-        "checked_label": "December 31, 2026"
+        "checked_label": "January 1, 2027"
       },
       "active_codes": 4,
       "past_expiry_skipped": 0,
@@ -884,12 +884,12 @@
           "ok": true,
           "parsed": 4,
           "error": null,
-          "elapsed_ms": 127,
-          "checked_label": "December 31, 2026"
+          "elapsed_ms": 46,
+          "checked_label": "January 1, 2027"
         }
       ]
     }
   ],
-  "feed_signature": "d9a3c717ed5cd61c88d91d2df4288f66c9f1b87542498811f7fb0cf1f6e26c6e",
-  "signature": "d3fabf5354f0472df7ee32b734d4e36ab3df923da6ab89c1888c42ff0e507545"
+  "feed_signature": "bbb63bec652e2ea40ac48289161d99ddc820320244ff4b2631ebd0adad0af5d9",
+  "signature": "2007feeb910acdf6ce3b7c6fa4105c426435b0281194c4cf26c7256b9c5eae38"
 }
